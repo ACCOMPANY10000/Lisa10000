@@ -1,546 +1,194 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<title>Romantic Fireworks</title>
-
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#050607" />
+<title>夜行·向德国 | Lisa10000</title>
+<meta name="description" content="一张车票，两颗心。Lisa10000 的德国夜行之旅。" />
 <style>
-  html, body {
-    margin: 0;
-    overflow: hidden;
-    background: #000;
-    cursor: crosshair;
-  }
+:root{
+  --bg:#050607; --panel:rgba(11,12,13,.74); --gold:#c9a96a; --cream:#f2eadb;
+  --muted:#bdb4a4; --red:#8d1d1d; --line:rgba(201,169,106,.3);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--cream);font-family:"Noto Serif SC","Songti SC","STSong","Times New Roman",serif}
+body{overflow:hidden}
+button{font:inherit}
+#app{position:relative;width:100vw;height:100svh;overflow:hidden;background:
+radial-gradient(circle at 74% 18%,rgba(42,52,58,.22),transparent 34%),
+linear-gradient(#06080a,#020303 68%)}
+.sky{position:absolute;inset:0 0 42% 0;background:
+radial-gradient(circle at 22% 24%,rgba(255,255,255,.8) 0 1px,transparent 1.6px),
+radial-gradient(circle at 67% 17%,rgba(255,255,255,.6) 0 1px,transparent 1.6px),
+radial-gradient(circle at 81% 31%,rgba(255,255,255,.5) 0 1px,transparent 1.6px);
+background-size:240px 180px,310px 230px,390px 260px;opacity:.35}
+.moon{position:absolute;top:8%;right:12%;width:70px;height:70px;border-radius:50%;background:#eee5cf;box-shadow:0 0 40px rgba(238,229,207,.22);opacity:.42}
+.forest,.forest::before,.forest::after{position:absolute;left:-10%;right:-10%;bottom:24%;height:34%;content:"";background-repeat:repeat-x;background-size:220px 100%;transform:translateX(0)}
+.forest{opacity:.72;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='180' viewBox='0 0 220 180'%3E%3Cpath fill='%23070a0b' d='M0 180V105l18-40 10 24 17-55 18 43 11-25 18 39 22-66 22 58 12-22 18 49 15-34 20 36 19-48 20 51v65z'/%3E%3C/svg%3E")}
+.forest::before{bottom:0;opacity:.62;filter:blur(1px);transform:translateX(-70px);background-image:inherit}
+.forest::after{bottom:-7%;opacity:.5;transform:translateX(95px) scale(1.08);background-image:inherit}
+.town{position:absolute;left:0;right:0;bottom:26%;height:14%;opacity:.72;background:
+radial-gradient(circle at 8% 72%,#d8a95d 0 2px,transparent 3px),
+radial-gradient(circle at 14% 55%,#e9c878 0 1.6px,transparent 2.6px),
+radial-gradient(circle at 23% 66%,#c7944b 0 2px,transparent 3px),
+radial-gradient(circle at 33% 48%,#e0b86c 0 1.6px,transparent 2.5px),
+radial-gradient(circle at 46% 72%,#d6a552 0 2px,transparent 3px),
+radial-gradient(circle at 58% 59%,#f0cd7a 0 1.5px,transparent 2.4px),
+radial-gradient(circle at 69% 73%,#c89146 0 2px,transparent 3px),
+radial-gradient(circle at 78% 54%,#ebc673 0 1.7px,transparent 2.6px),
+radial-gradient(circle at 91% 67%,#d3a258 0 2px,transparent 3px)}
+.tracks{position:absolute;left:0;right:0;bottom:0;height:34%;overflow:hidden;background:
+linear-gradient(169deg,transparent 0 48.7%,rgba(179,151,101,.25) 49%,rgba(216,188,136,.55) 49.25%,transparent 49.55%),
+linear-gradient(191deg,transparent 0 49.2%,rgba(179,151,101,.25) 49.5%,rgba(216,188,136,.55) 49.75%,transparent 50.1%),
+linear-gradient(#080909,#020303)}
+.tracks::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 18px,rgba(108,87,57,.3) 19px 22px);transform:perspective(500px) rotateX(58deg) scale(1.5);transform-origin:bottom}
+.motion{position:absolute;inset:0;opacity:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 34px,rgba(255,255,255,.055) 35px 36px);mix-blend-mode:screen}
+body.running .forest{animation:travel 16s linear infinite}
+body.running .forest::before{animation:travel 11s linear infinite reverse}
+body.running .town{animation:flicker 4s ease-in-out infinite}
+body.running .motion{opacity:.28;animation:motion .5s linear infinite}
+@keyframes travel{to{transform:translateX(-220px)}}
+@keyframes motion{to{transform:translateX(-36px)}}
+@keyframes flicker{50%{opacity:.52}}
 
-  canvas {
-    display: block;
-    background: #000;
-  }
+.window{position:absolute;inset:5.5% 5.5% 8%;border:3px solid #1b1c1d;border-radius:34px;box-shadow:
+0 0 0 10px #090a0b,0 0 0 13px #262323,0 28px 80px #000,inset 0 0 90px rgba(0,0,0,.55);pointer-events:none}
+.window::after{content:"";position:absolute;inset:0;border-radius:30px;background:linear-gradient(115deg,rgba(255,255,255,.07),transparent 22%,transparent 67%,rgba(255,255,255,.025));}
+.header{position:absolute;top:3.2%;left:8%;right:8%;z-index:4;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;letter-spacing:.16em}
+.brand{font-size:25px;color:var(--cream);letter-spacing:.06em}
+.hero{position:absolute;z-index:5;left:9%;right:34%;top:17%;bottom:18%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:.8s ease}
+.kicker{font-size:12px;letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
+h1{font-weight:400;font-size:clamp(34px,5vw,78px);margin:18px 0 12px;letter-spacing:.05em;text-shadow:0 3px 24px #000}
+.subtitle{max-width:640px;color:var(--muted);font-size:clamp(14px,1.4vw,20px);line-height:1.9;min-height:3.8em}
+.board{margin-top:28px;min-width:220px;padding:15px 36px;color:var(--gold);border:1px solid var(--gold);background:rgba(4,4,4,.58);letter-spacing:.18em;cursor:pointer;position:relative;transition:.3s}
+.board:hover{background:rgba(201,169,106,.12);box-shadow:0 0 26px rgba(201,169,106,.16);transform:translateY(-2px)}
+.board::before,.board::after{content:"";position:absolute;top:50%;width:32px;height:1px;background:var(--gold)}
+.board::before{left:-44px}.board::after{right:-44px}
+
+.ticket{position:absolute;z-index:5;right:7.2%;top:25%;width:min(310px,28vw);padding:28px 26px;background:linear-gradient(145deg,rgba(23,22,20,.92),rgba(9,10,10,.88));border:1px solid rgba(201,169,106,.55);clip-path:polygon(0 0,100% 0,100% 42%,96% 46%,100% 50%,100% 100%,0 100%,0 50%,4% 46%,0 42%);box-shadow:0 18px 60px #000}
+.ticket h2{font-size:18px;font-weight:400;margin:0 0 20px;color:var(--gold)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px dotted rgba(201,169,106,.27);font-size:12px;letter-spacing:.07em;color:var(--muted)}
+.row b{color:var(--cream);font-weight:400;font-size:14px}
+.ticket-note{margin-top:18px;color:var(--gold);font-size:10px;letter-spacing:.18em}
+
+.timeline{position:absolute;z-index:5;left:12%;right:12%;bottom:4.5%;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.stop{position:relative;text-align:center;color:var(--muted);font-size:12px}
+.stop::before{content:"";display:block;width:12px;height:12px;border-radius:50%;border:2px solid var(--gold);background:#080909;margin:0 auto 9px;box-shadow:0 0 0 5px rgba(201,169,106,.06)}
+.stop:not(:last-child)::after{content:"";position:absolute;top:6px;left:50%;width:100%;height:1px;background:var(--line)}
+.stop strong{display:block;color:var(--cream);font-size:18px;font-weight:400;margin-bottom:3px}
+.stop.active::before{background:var(--gold);box-shadow:0 0 16px var(--gold)}
+.station-sign{position:absolute;z-index:3;right:12%;bottom:31%;padding:8px 17px;border:1px solid rgba(230,230,230,.38);background:#111820;color:#ddd;font-family:Arial,sans-serif;font-size:17px;transform:rotate(-1deg);box-shadow:0 6px 16px #000}
+.signal{position:absolute;z-index:2;right:29%;bottom:29%;width:9px;height:9px;border-radius:50%;background:#d02b24;box-shadow:0 0 16px #e52820}
+.final-card{position:absolute;z-index:8;inset:0;display:grid;place-items:center;background:rgba(2,3,3,.78);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:1s}
+.final-card.show{opacity:1;pointer-events:auto}
+.final-inner{width:min(680px,86vw);text-align:center;padding:42px;border:1px solid rgba(201,169,106,.5);background:rgba(9,10,10,.84)}
+.final-inner h2{font-size:clamp(32px,5vw,64px);font-weight:400;margin:0 0 16px}
+.final-inner p{color:var(--muted);line-height:2}
+.sound{position:absolute;z-index:9;left:3%;bottom:3%;width:34px;height:34px;border-radius:50%;border:1px solid rgba(201,169,106,.45);background:rgba(4,4,4,.5);color:var(--gold);cursor:pointer}
+.fade{opacity:0!important;transform:translateY(14px)}
+@media (max-width:800px){
+  .header{left:6%;right:6%}.header span:first-child,.header span:last-child{display:none}
+  .header{justify-content:center}.hero{left:8%;right:8%;top:12%;bottom:31%}
+  .ticket{right:7%;left:7%;top:auto;bottom:16%;width:auto;padding:16px 18px}
+  .ticket h2{margin-bottom:8px}.row{padding:5px 0}.ticket-note{display:none}
+  .timeline{bottom:3%;left:7%;right:7%}.stop strong{font-size:15px}.stop small{display:none}
+  .station-sign{right:8%;bottom:36%;font-size:12px}.window{inset:6% 3.5% 7%;border-radius:25px}
+  h1{font-size:38px}.subtitle{font-size:14px}.board{min-width:180px}
+}
 </style>
 </head>
-
 <body>
-<canvas id="c"></canvas>
+<div id="app">
+  <div class="sky"></div><div class="moon"></div><div class="forest"></div><div class="town"></div>
+  <div class="tracks"></div><div class="motion"></div><div class="signal"></div>
+  <div class="station-sign" id="sign">Titisee-Neustadt</div><div class="window"></div>
 
+  <header class="header">
+    <span>ÜBER UNS</span><span class="brand">Lisa10000</span><span>REISE BEGINNT ·</span>
+  </header>
+
+  <main class="hero" id="hero">
+    <div class="kicker">Nachtfahrt · Nach Deutschland</div>
+    <h1 id="headline">Lisa，列车即将出发。</h1>
+    <div class="subtitle" id="subtitle">今晚，我们不只是去往一个国家。<br>我们正在驶向共同生活的下一章。</div>
+    <button class="board" id="board">登车</button>
+  </main>
+
+  <aside class="ticket">
+    <h2>Lisa10000 · Fahrkarte</h2>
+    <div class="row"><span>PASSENGER</span><b>Lisa</b></div>
+    <div class="row"><span>COMPANION</span><b>Wilhelm</b></div>
+    <div class="row"><span>DESTINATION</span><b>Deutschland</b></div>
+    <div class="row"><span>STATUS</span><b>Together</b></div>
+    <div class="ticket-note">EIN TICKET. ZWEI HERZEN.</div>
+  </aside>
+
+  <nav class="timeline">
+    <div class="stop active" data-step="0"><strong>相遇</strong><small>在对的时间</small></div>
+    <div class="stop" data-step="1"><strong>决定</strong><small>一起向前</small></div>
+    <div class="stop" data-step="2"><strong>德国</strong><small>我们的未来</small></div>
+  </nav>
+
+  <button class="sound" id="sound" aria-label="声音">♪</button>
+
+  <section class="final-card" id="final">
+    <div class="final-inner">
+      <div class="kicker">OUR NEXT CHAPTER</div>
+      <h2>欢迎抵达，Lisa。</h2>
+      <p>这里不是旅程的终点。<br>这里是我们共同生活、共同创造、共同成长的起点。</p>
+      <button class="board" id="again">再次出发</button>
+    </div>
+  </section>
+</div>
 <script>
-const canvas = document.getElementById("c");
-const ctx = canvas.getContext("2d", { alpha: false });
-
-let DPR, W, H;
-let bgLoaded = false;
-let bgAlpha = 0;
-let running = false;
-let paused = false;
-
-let lastHeartRocket = 0;
-let lastHeartDirect = 0;
-let lastLoveText = 0;
-let lastIdleRocket = 0;
-
-const rockets = [];
-const particles = [];
-const texts = [];
-
-const bg = new Image();
-bg.src = "background.jpg";
-bg.onload = () => bgLoaded = true;
-
-const loveWords = [
-  "我爱你", "I love you", "Te amo", "Te quiero", "Je t’aime", "Ich liebe dich",
-  "Ti amo", "愛してる", "사랑해", "Я тебя люблю", "Eu te amo",
-  "Σ’ αγαπώ", "Ik hou van jou", "Kocham cię", "Seni seviyorum",
-  "أحبك", "मैं तुमसे प्यार करता हूँ", "Anh yêu em", "ฉันรักคุณ",
-  "Mahal kita", "Aku cinta kamu", "Jag älskar dig", "Jeg elsker deg",
-  "Rakastan sinua", "Volim te", "Szeretlek", "Te iubesc",
-  "Milujem ťa", "Aš tave myliu", "Es tevi mīlu", "T’estimo",
-
-  "I ♥ Lisa",
-  "Lisa ♥ Wilhelm",
-  "INTJ ❤ INFJ",
-  "2026 · 5.20 快乐",
-  "Happy 5.20, Lisa",
-  "Te quiero, Lisa",
-  "Always with Lisa",
-  "Only Lisa",
-  "For Lisa",
-  "Wilhelm ❤ Lisa"
+const scenes=[
+  {h:"我没有提前计划遇见你。",s:"但从那以后，方向开始改变。",sign:"Begegnung"},
+  {h:"世界很大，未来也不确定。",s:"但我已经决定，和谁一起继续走。",sign:"Entscheidung"},
+  {h:"下一站，德国。",s:"那里不是终点，而是我们共同生活开始的地方。",sign:"Deutschland"}
 ];
+let step=-1,timer=null,audioCtx=null,noise=null,muted=false;
+const body=document.body, headline=document.getElementById("headline"), subtitle=document.getElementById("subtitle");
+const board=document.getElementById("board"), sign=document.getElementById("sign"), final=document.getElementById("final");
+const stops=[...document.querySelectorAll(".stop")];
 
-const heartColors = [
-  "255,120,170",
-  "255,160,190",
-  "255,205,130",
-  "255,235,195",
-  "255,255,245"
-];
-
-const circleColors = [
-  "255,215,120",
-  "255,235,170",
-  "255,245,210",
-  "255,255,245",
-  "255,185,95"
-];
-
-function resize() {
-  DPR = Math.min(window.devicePixelRatio || 1, 1.15);
-  W = canvas.width = innerWidth * DPR;
-  H = canvas.height = innerHeight * DPR;
-  canvas.style.width = innerWidth + "px";
-  canvas.style.height = innerHeight + "px";
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+function startSound(){
+  if(audioCtx) return;
+  audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  const gain=audioCtx.createGain(); gain.gain.value=.035; gain.connect(audioCtx.destination);
+  const buffer=audioCtx.createBuffer(1,audioCtx.sampleRate*2,audioCtx.sampleRate);
+  const data=buffer.getChannelData(0); for(let i=0;i<data.length;i++) data[i]=(Math.random()*2-1)*.35;
+  noise=audioCtx.createBufferSource(); noise.buffer=buffer; noise.loop=true;
+  const filter=audioCtx.createBiquadFilter(); filter.type="lowpass"; filter.frequency.value=150;
+  noise.connect(filter).connect(gain); noise.start();
+  const osc=audioCtx.createOscillator(),og=audioCtx.createGain(); osc.frequency.value=2.2; og.gain.value=.012;
+  osc.connect(og).connect(audioCtx.destination); osc.start();
 }
-
-resize();
-addEventListener("resize", resize);
-
-document.addEventListener("visibilitychange", () => {
-  paused = document.hidden;
+function showScene(i){
+  headline.classList.add("fade"); subtitle.classList.add("fade");
+  setTimeout(()=>{headline.textContent=scenes[i].h;subtitle.textContent=scenes[i].s;sign.textContent=scenes[i].sign;
+    headline.classList.remove("fade");subtitle.classList.remove("fade");
+    stops.forEach((el,n)=>el.classList.toggle("active",n<=i));
+  },500);
+}
+function next(){
+  step++;
+  if(step<scenes.length){showScene(step);timer=setTimeout(next,6000)}
+  else{setTimeout(()=>final.classList.add("show"),1400)}
+}
+board.addEventListener("click",()=>{
+  body.classList.add("running"); board.style.display="none"; startSound(); step=-1; setTimeout(next,700);
 });
-
-function rand(a, b) {
-  return Math.random() * (b - a) + a;
-}
-
-function pick(arr) {
-  return arr[Math.floor(Math.random() * arr.length)];
-}
-
-function drawBackground() {
-  ctx.globalCompositeOperation = "source-over";
-  ctx.fillStyle = "#000";
-  ctx.fillRect(0, 0, innerWidth, innerHeight);
-
-  if (bgLoaded && bgAlpha > 0.01) {
-    const imgRatio = bg.width / bg.height;
-    const screenRatio = innerWidth / innerHeight;
-
-    let dw, dh, dx, dy;
-
-    if (imgRatio > screenRatio) {
-      dh = innerHeight;
-      dw = dh * imgRatio;
-      dx = (innerWidth - dw) / 2;
-      dy = 0;
-    } else {
-      dw = innerWidth;
-      dh = dw / imgRatio;
-      dx = 0;
-      dy = (innerHeight - dh) / 2;
-    }
-
-    ctx.globalAlpha = bgAlpha;
-    ctx.drawImage(bg, dx, dy, dw, dh);
-
-    ctx.fillStyle = "rgba(0,0,0,0.34)";
-    ctx.fillRect(0, 0, innerWidth, innerHeight);
-
-    const g = ctx.createRadialGradient(
-      innerWidth / 2, innerHeight / 2, innerWidth * 0.1,
-      innerWidth / 2, innerHeight / 2, innerWidth * 0.8
-    );
-
-    g.addColorStop(0, "rgba(0,0,0,0.04)");
-    g.addColorStop(1, "rgba(0,0,0,0.55)");
-
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, innerWidth, innerHeight);
-
-    ctx.globalAlpha = 1;
-  }
-}
-
-function createLoveText(x, y) {
-  texts.push({
-    text: pick(loveWords),
-    x,
-    y,
-    vy: rand(-0.32, -0.1),
-    life: 105,
-    max: 105,
-    size: rand(22, 40),
-    color: pick([
-      "255,210,225",
-      "255,235,190",
-      "255,255,245",
-      "255,170,205"
-    ])
-  });
-}
-
-function launchHeartRocket(targetX, targetY, big = false) {
-  rockets.push({
-    x: targetX,
-    y: innerHeight + 30,
-    vx: rand(-0.16, 0.16),
-    vy: big ? -13.5 : rand(-10.8, -8.8),
-    target: targetY,
-    color: pick(heartColors),
-    type: "heart",
-    big
-  });
-}
-
-function launchCircleRocket() {
-  const startX = rand(innerWidth * 0.12, innerWidth * 0.88);
-  const targetX = startX + rand(-90, 90);
-  const targetY = rand(innerHeight * 0.14, innerHeight * 0.62);
-
-  rockets.push({
-    x: startX,
-    y: innerHeight + 36,
-    vx: (targetX - startX) / 95,
-    vy: rand(-8.8, -7.2),
-    target: targetY,
-    color: pick(circleColors),
-    type: "circle",
-    big: false
-  });
-}
-
-function explodeHeart(x, y, big = false) {
-  const count = big ? 220 : 125;
-  const scale = big ? 0.44 : rand(0.23, 0.31);
-  const color = pick(heartColors);
-
-  for (let i = 0; i < count; i++) {
-    const t = Math.PI * 2 * i / count;
-
-    const hx = 16 * Math.pow(Math.sin(t), 3);
-    const hy = -(
-      13 * Math.cos(t)
-      - 5 * Math.cos(2 * t)
-      - 2 * Math.cos(3 * t)
-      - Math.cos(4 * t)
-    );
-
-    const noise = big ? rand(0.96, 1.04) : rand(0.9, 1.13);
-
-    particles.push({
-      x,
-      y,
-      vx: hx * scale * noise,
-      vy: hy * scale * noise,
-      life: big ? rand(60, 82) : rand(42, 58),
-      max: big ? 82 : 58,
-      color,
-      width: big ? rand(2.2, 3.8) : rand(1.6, 2.9),
-      tail: big ? rand(5.5, 7.5) : rand(3.8, 5.2),
-      gravity: big ? 0.025 : 0.035
-    });
-  }
-
-  const inner = big ? 90 : 32;
-
-  for (let i = 0; i < inner; i++) {
-    const angle = rand(0, Math.PI * 2);
-    const speed = big ? rand(2.5, 8.5) : rand(1.3, 4.4);
-
-    particles.push({
-      x,
-      y,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed,
-      life: big ? rand(35, 55) : rand(22, 38),
-      max: big ? 55 : 38,
-      color: pick(["255,225,160", "255,255,245", "255,160,190"]),
-      width: big ? rand(1.7, 3.4) : rand(1.1, 2.4),
-      tail: big ? 4.8 : 3.2,
-      gravity: 0.025
-    });
-  }
-}
-
-function explodeCircle(x, y) {
-  const color = pick(circleColors);
-
-  // 主爆炸：更大、更亮、更慢
-  const count = 165;
-
-  for (let i = 0; i < count; i++) {
-    const angle = Math.PI * 2 * i / count;
-    const speed = rand(3.0, 6.6);
-
-    particles.push({
-      x,
-      y,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed,
-      life: rand(58, 78),
-      max: 78,
-      color,
-      width: rand(2.0, 3.5),
-      tail: rand(5.8, 8.2),
-      gravity: 0.026
-    });
-  }
-
-  // 第二层较慢的内圈，让烟花更厚
-  const innerCount = 70;
-
-  for (let i = 0; i < innerCount; i++) {
-    const angle = Math.PI * 2 * i / innerCount + rand(-0.04, 0.04);
-    const speed = rand(1.8, 4.2);
-
-    particles.push({
-      x,
-      y,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed,
-      life: rand(50, 72),
-      max: 72,
-      color: pick(["255,245,210", "255,255,245", "255,220,140"]),
-      width: rand(1.7, 3.0),
-      tail: rand(4.8, 7.2),
-      gravity: 0.022
-    });
-  }
-
-  // 中心闪光
-  for (let i = 0; i < 22; i++) {
-    const angle = rand(0, Math.PI * 2);
-    const speed = rand(0.8, 3.2);
-
-    particles.push({
-      x,
-      y,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed,
-      life: rand(28, 42),
-      max: 42,
-      color: "255,255,245",
-      width: rand(2.2, 4.0),
-      tail: 3.6,
-      gravity: 0.018
-    });
-  }
-}
-
-function fullScreenBurst() {
-  for (let i = 0; i < 26; i++) {
-    setTimeout(() => {
-      const x = rand(innerWidth * 0.08, innerWidth * 0.92);
-      const y = rand(innerHeight * 0.12, innerHeight * 0.72);
-
-      explodeHeart(x, y, false);
-      createLoveText(
-        rand(innerWidth * 0.12, innerWidth * 0.88),
-        rand(innerHeight * 0.16, innerHeight * 0.78)
-      );
-    }, i * 80);
-  }
-}
-
-function shutdownBurst() {
-  explodeHeart(innerWidth / 2, innerHeight * 0.46, true);
-
-  for (let i = 0; i < 8; i++) {
-    setTimeout(() => {
-      explodeHeart(
-        rand(innerWidth * 0.18, innerWidth * 0.82),
-        rand(innerHeight * 0.2, innerHeight * 0.72),
-        false
-      );
-    }, i * 80);
-  }
-}
-
-function drawRocket(r) {
-  ctx.strokeStyle = `rgba(${r.color},0.95)`;
-  ctx.lineWidth = r.type === "circle" ? 3.8 : r.big ? 4 : 3;
-
-  ctx.beginPath();
-  ctx.moveTo(r.x, r.y);
-  ctx.lineTo(r.x - r.vx * 18, r.y - r.vy * 18);
-  ctx.stroke();
-
-  ctx.fillStyle = "rgba(255,245,220,1)";
-  ctx.beginPath();
-  ctx.arc(r.x, r.y, r.type === "circle" ? 3.2 : r.big ? 3.5 : 2.5, 0, Math.PI * 2);
-  ctx.fill();
-}
-
-function drawParticle(p) {
-  const a = Math.max(p.life / p.max, 0);
-  const fade = a * a;
-
-  ctx.strokeStyle = `rgba(${p.color},${Math.min(fade * 1.25, 1)})`;
-  ctx.lineWidth = p.width * fade + 0.55;
-
-  ctx.beginPath();
-  ctx.moveTo(p.x, p.y);
-  ctx.lineTo(p.x - p.vx * p.tail, p.y - p.vy * p.tail);
-  ctx.stroke();
-
-  ctx.fillStyle = `rgba(${p.color},${Math.min(fade * 1.15, 1)})`;
-  ctx.beginPath();
-  ctx.arc(p.x, p.y, 1.45 * fade + 0.35, 0, Math.PI * 2);
-  ctx.fill();
-}
-
-function drawTexts() {
-  ctx.globalCompositeOperation = "source-over";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-
-  for (let i = texts.length - 1; i >= 0; i--) {
-    const t = texts[i];
-    const a = Math.max(t.life / t.max, 0);
-    const fade = Math.sin(a * Math.PI);
-
-    ctx.font = `500 ${t.size}px "Segoe UI", "Microsoft YaHei", sans-serif`;
-    ctx.fillStyle = `rgba(${t.color},${fade})`;
-    ctx.shadowColor = `rgba(${t.color},${fade})`;
-    ctx.shadowBlur = 9;
-
-    ctx.fillText(t.text, t.x, t.y);
-
-    ctx.shadowBlur = 0;
-
-    t.y += t.vy;
-    t.life--;
-
-    if (t.life <= 0) {
-      texts.splice(i, 1);
-    }
-  }
-}
-
-function autoHeartFireworks(now) {
-  if (!running) return;
-
-  if (now - lastHeartRocket > 260) {
-    lastHeartRocket = now;
-
-    if (rockets.length < 7 && particles.length < 1850) {
-      launchHeartRocket(
-        rand(innerWidth * 0.12, innerWidth * 0.88),
-        rand(innerHeight * 0.16, innerHeight * 0.58),
-        false
-      );
-    }
-  }
-
-  if (now - lastHeartDirect > 420) {
-    lastHeartDirect = now;
-
-    if (particles.length < 1850) {
-      explodeHeart(
-        rand(innerWidth * 0.12, innerWidth * 0.88),
-        rand(innerHeight * 0.16, innerHeight * 0.72),
-        false
-      );
-    }
-  }
-
-  if (now - lastLoveText > 240) {
-    lastLoveText = now;
-
-    if (texts.length < 70) {
-      createLoveText(
-        rand(innerWidth * 0.12, innerWidth * 0.88),
-        rand(innerHeight * 0.16, innerHeight * 0.78)
-      );
-    }
-  }
-}
-
-function autoIdleFireworks(now) {
-  if (running) return;
-
-  // 每秒约 3–4 发，从底部打上去
-  if (now - lastIdleRocket > 285) {
-    lastIdleRocket = now;
-
-    if (rockets.length < 8 && particles.length < 2300) {
-      launchCircleRocket();
-    }
-  }
-}
-
-function animate(now = 0) {
-  if (!paused) {
-    if (running) {
-      bgAlpha += (1 - bgAlpha) * 0.018;
-    } else {
-      bgAlpha += (0 - bgAlpha) * 0.026;
-    }
-
-    drawBackground();
-    autoHeartFireworks(now);
-    autoIdleFireworks(now);
-
-    ctx.globalCompositeOperation = "lighter";
-
-    for (let i = rockets.length - 1; i >= 0; i--) {
-      const r = rockets[i];
-
-      drawRocket(r);
-
-      r.x += r.vx;
-      r.y += r.vy;
-      r.vy += 0.045;
-
-      if (r.y < r.target || r.vy > -1.05) {
-        if (r.type === "circle") {
-          explodeCircle(r.x, r.y);
-        } else {
-          explodeHeart(r.x, r.y, r.big);
-        }
-
-        rockets.splice(i, 1);
-      }
-    }
-
-    for (let i = particles.length - 1; i >= 0; i--) {
-      const p = particles[i];
-
-      drawParticle(p);
-
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vx *= 0.982;
-      p.vy *= 0.982;
-      p.vy += p.gravity;
-      p.life--;
-
-      if (p.life <= 0) {
-        particles.splice(i, 1);
-      }
-    }
-
-    drawTexts();
-
-    if (particles.length > 2600) {
-      particles.splice(0, particles.length - 2600);
-    }
-
-    if (texts.length > 80) {
-      texts.splice(0, texts.length - 80);
-    }
-  }
-
-  requestAnimationFrame(animate);
-}
-
-canvas.onclick = e => {
-  explodeHeart(e.clientX, e.clientY, false);
-  createLoveText(e.clientX, e.clientY - 65);
-};
-
-canvas.oncontextmenu = e => {
-  e.preventDefault();
-
-  if (!running) {
-    running = true;
-    fullScreenBurst();
-  } else {
-    running = false;
-    shutdownBurst();
-  }
-};
-
-animate();
+document.getElementById("again").addEventListener("click",()=>{
+  final.classList.remove("show"); step=-1; stops.forEach((el,n)=>el.classList.toggle("active",n===0));
+  headline.textContent="Lisa，列车即将出发。";subtitle.innerHTML="今晚，我们不只是去往一个国家。<br>我们正在驶向共同生活的下一章。";
+  sign.textContent="Titisee-Neustadt";board.style.display="inline-block";body.classList.remove("running");clearTimeout(timer);
+});
+document.getElementById("sound").addEventListener("click",()=>{
+  if(!audioCtx){startSound();return}
+  muted=!muted; if(muted) audioCtx.suspend(); else audioCtx.resume();
+  document.getElementById("sound").textContent=muted?"×":"♪";
+});
 </script>
 </body>
 </html>
